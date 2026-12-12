@@ -1,8 +1,9 @@
-/* Deco Render · site public. Aucune dépendance, aucun cookie, aucun stockage, aucun appel réseau. */
+/* Deco Render · site public. Aucune dépendance, aucun cookie, aucun suivi. */
 (function () {
   "use strict";
 
   var root = document.documentElement;
+  root.classList.add("js", "reveal");
   var config = window.DECO_RENDER || {};
   var en = (root.lang || "fr").slice(0, 2) === "en";
   var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -15,8 +16,6 @@
         get: "Download",
         contact: "For any question or request, write to ",
         publisher: "Publisher: ",
-        position: function (p) { return p + "% before, " + (100 - p) + "% after"; },
-        after: "After",
         and: " and ",
         redo: "Redo ",
         redoAll: "Redo everything",
@@ -29,8 +28,6 @@
         get: "Télécharger",
         contact: "Pour toute question ou demande, écrivez à ",
         publisher: "Éditeur : ",
-        position: function (p) { return p + " % avant, " + (100 - p) + " % après"; },
-        after: "Après",
         and: " et ",
         redo: "On refait ",
         redoAll: "On refait tout",
@@ -65,6 +62,40 @@
       revealed.forEach(function (node) { watcher.observe(node); });
     }
     window.DECO_RENDER_READY = true;
+  });
+
+  part(function navigation() {
+    const menu = document.querySelector(".menu");
+    const nav = document.querySelector("#navigation");
+    const language = document.querySelector(".language");
+    const saved = document.querySelector(".saved-link b");
+    if (!menu) return;
+    function toggle(open) {
+      menu.setAttribute("aria-expanded", String(open));
+      nav.classList.toggle("open", open);
+    }
+    menu.addEventListener("click", () => toggle(!nav.classList.contains("open")));
+    document.addEventListener("click", (event) => {
+      if (!menu.contains(event.target)) toggle(false);
+      if (!language.contains(event.target)) language.open = false;
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      if (language.open) language.querySelector("summary").focus();
+      if (nav.classList.contains("open")) menu.focus();
+      language.open = false;
+      toggle(false);
+    });
+    document.querySelectorAll(".faq details").forEach((question) => {
+      if ("#" + question.id === location.hash && question.id) question.open = true;
+    });
+    try {
+      const count = JSON.parse(localStorage.getItem("deco-render:likes") || "[]").length;
+      if (count) {
+        saved.hidden = false;
+        saved.textContent = count;
+      }
+    } catch { /* Le stockage est facultatif. */ }
   });
 
   /* ——— App Store, d’après assets/config.js : badge officiel d’Apple là où il est prévu, lien texte ailleurs ——— */
@@ -112,121 +143,6 @@
         slot.hidden = false;
       });
     }
-  });
-
-  /* ——— Comparateur avant, après ——— */
-  part(function () {
-    all("[data-compare]").forEach(function (figure) {
-      var stage = figure.querySelector(".compare__stage");
-      var range = figure.querySelector(".compare__range");
-      var before = figure.querySelector("[data-before]");
-      var after = figure.querySelector("[data-after]");
-      var afterTag = figure.querySelector("[data-after-label]");
-      var dragging = false;
-      var touched = false;   /* le visiteur a pris la main : plus de mouvement automatique */
-      var start = null;      /* doigt posé, en attente de savoir s’il glisse ou s’il fait défiler la page */
-
-      function set(value, glide) {
-        var p = Math.max(0, Math.min(100, Math.round(value)));
-        figure.classList.toggle("is-gliding", !!glide && !calm);
-        figure.style.setProperty("--pos", p + "%");
-        range.value = p;
-        range.setAttribute("aria-valuetext", text.position(p));
-      }
-
-      function at(event) {
-        var box = stage.getBoundingClientRect();
-        return ((event.clientX - box.left) / box.width) * 100;
-      }
-
-      function drag(event) {
-        dragging = true;
-        touched = true;
-        figure.classList.add("is-dragging");
-        try { stage.setPointerCapture(event.pointerId); } catch (error) { /* pointeur déjà relâché */ }
-        set(at(event), false);
-      }
-
-      function release() {
-        dragging = false;
-        start = null;
-        figure.classList.remove("is-dragging");
-      }
-
-      stage.addEventListener("pointerdown", function (event) {
-        if (event.button > 0 || event.target.closest(".spaces")) return;
-        /* Au doigt, rien ne bouge au contact : un défilement vertical qui part de la photo ne déplace pas la séparation. */
-        if (event.pointerType === "touch") { start = { x: event.clientX, y: event.clientY }; return; }
-        drag(event);
-      });
-      stage.addEventListener("pointermove", function (event) {
-        if (dragging) { set(at(event), false); return; }
-        if (!start) return;
-        var dx = Math.abs(event.clientX - start.x);
-        var dy = Math.abs(event.clientY - start.y);
-        if (dy > 8 && dy >= dx) { start = null; return; }
-        if (dx > 8 && dx > dy) { start = null; drag(event); }
-      });
-      stage.addEventListener("pointerup", function (event) {
-        /* Simple toucher, sans glisser : la séparation vient sous le doigt. */
-        if (start && !dragging) { touched = true; set(at(event), true); }
-        release();
-      });
-      stage.addEventListener("pointercancel", release);
-      stage.addEventListener("lostpointercapture", release);
-      range.addEventListener("input", function () { touched = true; set(Number(range.value), false); });
-      set(Number(range.value) || 50, false);
-
-      /* Petit va-et-vient à la première apparition, pour montrer que ça se glisse. */
-      if (!calm && "IntersectionObserver" in window) {
-        var seen = new IntersectionObserver(function (entries) {
-          if (!entries[0].isIntersecting) return;
-          seen.disconnect();
-          setTimeout(function () { if (!touched) set(68, true); }, 900);
-          setTimeout(function () { if (!touched) set(50, true); }, 1900);
-          setTimeout(function () { if (!touched) figure.classList.remove("is-gliding"); }, 2900);
-        }, { threshold: 0.6 });
-        seen.observe(stage);
-      }
-
-      /* Réglette Intérieur, Façade, Jardin : change les deux photos et le mot du titre. */
-      var words = all("[data-hero-word]");
-      all(".spaces input", figure).forEach(function (radio) {
-        radio.addEventListener("change", function () {
-          if (!radio.checked) return;
-          var data = radio.dataset;
-          var token = (figure.dataset.token = String(Date.now()));
-          var nextBefore = new Image();
-          var nextAfter = new Image();
-          var pending = 2;
-          function ready() {
-            pending -= 1;
-            if (pending > 0 || figure.dataset.token !== token) return;
-            before.src = data.before;
-            after.src = data.after;
-            before.alt = data.beforeAlt;
-            after.alt = data.afterAlt;
-            afterTag.textContent = text.after + " · " + data.style;
-            figure.classList.remove("is-loading");
-            set(50, true);
-          }
-          figure.classList.add("is-loading");
-          nextBefore.onload = nextBefore.onerror = ready;
-          nextAfter.onload = nextAfter.onerror = ready;
-          nextBefore.src = data.before;
-          nextAfter.src = data.after;
-
-          words.forEach(function (word) {
-            if (calm) { word.textContent = data.word; return; }
-            word.classList.add("is-out");
-            setTimeout(function () {
-              word.textContent = data.word;
-              word.classList.remove("is-out");
-            }, 280);
-          });
-        });
-      });
-    });
   });
 
   /* ——— Le geste, comme dans l’app : toucher une zone, on la refait (ou plus) ; la maintenir, on la garde (ou plus).
@@ -298,7 +214,7 @@
         html += ".";
         if (keep.length) html += text.keep + join(words("keep", keep)) + ".";
         sentence.innerHTML = html;
-        if (reset) reset.hidden = redo.length === 0;
+        if (reset) reset.hidden = redo.length === 0 && keep.length === 0;
       }
 
       /* Une cible (zone dessinée ou repère) : toucher, ou maintenir. */
@@ -353,7 +269,7 @@
       all(".pills input", demo).forEach(function (radio) { radio.addEventListener("change", draw); });
       if (reset) {
         reset.addEventListener("click", function () {
-          redo.length = 0;
+          redo.length = keep.length = 0;
           draw();
         });
       }
