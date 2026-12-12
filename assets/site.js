@@ -14,8 +14,6 @@
     ? {
         download: "Download on the App Store",
         get: "Download",
-        contact: "For any question or request, write to ",
-        publisher: "Publisher: ",
         and: " and ",
         redo: "Redo ",
         redoAll: "Redo everything",
@@ -26,8 +24,6 @@
     : {
         download: "Télécharger dans l’App Store",
         get: "Télécharger",
-        contact: "Pour toute question ou demande, écrivez à ",
-        publisher: "Éditeur : ",
         and: " et ",
         redo: "On refait ",
         redoAll: "On refait tout",
@@ -120,29 +116,6 @@
       }
       waiting.replaceWith(link);
     });
-  });
-
-  /* ——— Éditeur et adresse de contact, d’après assets/config.js ——— */
-  part(function () {
-    var email = String(config.contactEmail || "").trim();
-    if (/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(email)) {
-      all("[data-contact]").forEach(function (slot) {
-        var link = document.createElement("a");
-        link.href = "mailto:" + email;
-        link.textContent = email;
-        slot.textContent = text.contact;
-        slot.appendChild(link);
-        slot.appendChild(document.createTextNode("."));
-      });
-    }
-    var name = String(config.publisherName || "").trim();
-    var address = String(config.publisherAddress || "").trim();
-    if (name) {
-      all("[data-publisher]").forEach(function (slot) {
-        slot.textContent = text.publisher + name + (address ? ", " + address : "") + ".";
-        slot.hidden = false;
-      });
-    }
   });
 
   /* ——— Le geste, comme dans l’app : toucher une zone, on la refait (ou plus) ; la maintenir, on la garde (ou plus).
