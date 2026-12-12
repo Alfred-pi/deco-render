@@ -16,9 +16,11 @@
         get: "Download",
         and: " and ",
         redo: "Redo ",
-        redoAll: "Redo everything",
+        redoAll: "Redesign the room",
+        redoRest: "Redesign the rest of the room",
+        keepAll: "Keep everything in the room.",
         keep: " Keep ",
-        style: function (s) { return ", in " + s + " style"; },
+        style: function (s) { return " in " + s + " style"; },
         states: { none: "", redo: ", to redo", keep: ", kept" }
       }
     : {
@@ -26,9 +28,11 @@
         get: "Télécharger",
         and: " et ",
         redo: "On refait ",
-        redoAll: "On refait tout",
+        redoAll: "On refait le salon",
+        redoRest: "On refait le reste du salon",
+        keepAll: "On garde tout le salon tel quel.",
         keep: " On garde ",
-        style: function (s) { return ", en " + s; },
+        style: function (s) { return " dans le style " + s; },
         states: { none: "", redo: ", à refaire", keep: ", gardé" }
       };
 
@@ -41,9 +45,9 @@
     try { run(); } catch (error) { if (window.console) console.error(error); }
   }
 
-  /* ——— Apparitions au défilement. En premier : le contenu ne doit jamais rester caché. ——— */
+  /* Draw the floor plan when it first enters the viewport. */
   part(function () {
-    var revealed = all("[data-reveal], [data-draw]");
+    var revealed = all("[data-draw]");
     function show(node) { node.classList.add("is-in"); }
     if (!("IntersectionObserver" in window) || calm || !root.classList.contains("reveal")) {
       revealed.forEach(show);
@@ -57,7 +61,6 @@
       }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
       revealed.forEach(function (node) { watcher.observe(node); });
     }
-    window.DECO_RENDER_READY = true;
   });
 
   part(function navigation() {
@@ -69,8 +72,16 @@
     function toggle(open) {
       menu.setAttribute("aria-expanded", String(open));
       nav.classList.toggle("open", open);
+      if (open) {
+        language.open = false;
+        nav.querySelector("a").focus({preventScroll:true});
+      }
     }
     menu.addEventListener("click", () => toggle(!nav.classList.contains("open")));
+    document.addEventListener("focusin", event => {
+      if (!nav.contains(event.target) && !menu.contains(event.target)) toggle(false);
+      if (!language.contains(event.target)) language.open = false;
+    });
     document.addEventListener("click", (event) => {
       if (!menu.contains(event.target)) toggle(false);
       if (!language.contains(event.target)) language.open = false;
@@ -82,9 +93,22 @@
       language.open = false;
       toggle(false);
     });
-    document.querySelectorAll(".faq details").forEach((question) => {
-      if ("#" + question.id === location.hash && question.id) question.open = true;
-    });
+    function followSection() {
+      const question = document.getElementById(location.hash.slice(1));
+      if (question && question.matches(".faq details")) question.open = true;
+    }
+    followSection();
+    window.addEventListener("hashchange", followSection);
+    const contents = document.querySelector(".toc details");
+    if (contents) {
+      const wide = matchMedia("(min-width: 1000px)");
+      const adapt = () => { contents.open = wide.matches; };
+      adapt();
+      wide.addEventListener("change", adapt);
+      contents.addEventListener("click", event => {
+        if (!wide.matches && event.target.closest("a")) contents.open = false;
+      });
+    }
     try {
       const count = JSON.parse(localStorage.getItem("deco-render:likes") || "[]").length;
       if (count) {
@@ -123,7 +147,6 @@
   part(function () {
     var HOLD = 480;
     all("[data-demo]").forEach(function (demo) {
-      var photo = demo.querySelector("[data-zonephoto]");
       var pins = all("button[data-zone]", demo);
       var sentence = demo.querySelector("[data-sentence]");
       var reset = demo.querySelector("[data-reset]");
@@ -182,12 +205,12 @@
           if (entry.zone) entry.zone.dataset.state = state;
         });
         var style = demo.querySelector(".pills input:checked");
-        var html = redo.length ? text.redo + join(words("redo", redo)) : text.redoAll;
+        var html = redo.length ? text.redo + join(words("redo", redo)) : (keep.length ? text.redoRest : text.redoAll);
         if (style) html += text.style('<b class="w-style">' + style.value + "</b>");
         html += ".";
         if (keep.length) html += text.keep + join(words("keep", keep)) + ".";
-        sentence.innerHTML = html;
-        if (reset) reset.hidden = redo.length === 0 && keep.length === 0;
+        sentence.innerHTML = keep.length === pins.length ? text.keepAll : html;
+        if (reset) reset.disabled = redo.length === 0 && keep.length === 0 && style.defaultChecked;
       }
 
       /* Une cible (zone dessinée ou repère) : toucher, ou maintenir. */
@@ -243,16 +266,12 @@
       if (reset) {
         reset.addEventListener("click", function () {
           redo.length = keep.length = 0;
-          draw();
+          const initial = demo.querySelector(".pills input[checked]");
+          initial.checked = true;
+          initial.dispatchEvent(new Event("change", { bubbles: true }));
         });
       }
 
-      /* Les pointillés n’avancent que lorsque la photo est à l’écran. */
-      if (photo && !calm && "IntersectionObserver" in window) {
-        new IntersectionObserver(function (entries) {
-          photo.classList.toggle("is-live", entries[0].isIntersecting);
-        }).observe(photo);
-      }
       draw();
     });
   });

@@ -45,7 +45,7 @@
       <summary aria-label="Language, English"><svg class="icon i-globe" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2c-5.5 5.5-5.5 14.5 0 20 5.5-5.5 5.5-14.5 0-20Z"/></svg>EN<svg class="icon i-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
       <a href="../" hreflang="fr" lang="fr">Français</a>
     </details>
-    <a class="saved-link interactive" href="#favoris" aria-label="My favourites"><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1A5.5 5.5 0 0 0 3.1 13L12 21l8.9-8a5.7 5.7 0 0 0-.1-8.2Z"/></svg><span>Favourites</span><b hidden></b></a>
+    <a class="saved-link interactive" href="#favoris" aria-label="My favourites" aria-describedby="saved-count"><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1A5.5 5.5 0 0 0 3.1 13L12 21l8.9-8a5.7 5.7 0 0 0-.1-8.2Z"/></svg><span>Favourites</span><b id="saved-count" hidden></b></a>
     <button class="menu interactive" aria-label="Menu" aria-controls="navigation" aria-expanded="false"><svg class="icon i-menu" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
   </div>
 </header>
@@ -54,151 +54,170 @@
   <div class="intro">
     <div class="availability" data-store="badge"><svg class="icon i-phone" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 1.8h8q2 0 2 2v16.4q0 2-2 2H8q-2 0-2-2V3.8q0-2 2-2ZM10 19h4"/></svg> Coming soon to iPhone</div>
     <h1>Your home, <em>reimagined.</em></h1>
-    <p>Turn a photo of your room, house or garden into a new design with Deco Render, powered by AI.</p>
+    <p>Start with a photo of your room, house or garden. See how Deco Render reimagines it with AI.</p>
   </div>
   <div class="hero-actions">
     <a class="cta" href="#espaces">Explore styles<svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
     <a class="try interactive" href="#geste"><svg class="icon i-gesture" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 13V5a1.7 1.7 0 0 1 3.4 0v6-2a1.7 1.7 0 0 1 3.4 0v2a1.7 1.7 0 0 1 3.4 0v1.3a1.7 1.7 0 0 1 3.4 0V15a7 7 0 0 1-7 7h-1.4a7 7 0 0 1-5.5-2.4L3 14a1.8 1.8 0 0 1 2.5-2.6L8 13.5M4.4 7A5.6 5.6 0 0 1 15 3"/></svg>Try the demo</a>
-    <p class="benefits"><span><svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>3 free renders</span><span><svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>No account needed</span></p>
+    <p class="benefits"><span><svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>3 free renders<span class="in-app">in the app</span></span><span><svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>No account</span></p>
   </div>
   <figure class="preview">
     <div class="comparison">
   <img data-avant src="../assets/img/hero/interieur-avant.webp" fetchpriority="high" width="896" height="1200" alt="Tiled living room with a grey sofa and a round rug." draggable="false">
   <img data-apres src="../assets/img/hero/interieur-apres.webp" fetchpriority="high" width="896" height="1200" alt="Blond wood, linen and a paper lamp" draggable="false">
   <span class="label before">Before</span>
-  <span class="label after">After</span>
+  <span class="label after">After<span class="scene-style"> · Japandi</span></span>
   <input type="range" min="0" max="100" value="44" aria-label="Slide to compare before and after">
   <span class="divider"><svg class="icon i-slide" aria-hidden="true" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></svg></span>
+  <div class="image-state">
+    <span role="status"></span>
+    <button class="retry" hidden>Retry</button>
+  </div>
 <div class="tabs on-photo interactive" role="group" aria-label="Space to compare"><button data-space="interieur" aria-pressed="true"><svg class="icon i-interieur" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 11V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4M7 14v-2a2.5 2.5 0 0 0-5 0v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2.5 2.5 0 0 0-5 0v2ZM5 18v2m14-2v2"/></svg>Interior</button><button data-space="facade" aria-pressed="false"><svg class="icon i-facade" aria-hidden="true" viewBox="0 0 24 24"><path d="m2 11 10-9 10 9M4.5 9v12h15V9M10 21v-8h4v8"/></svg>Exterior</button><button data-space="jardin" aria-pressed="false"><svg class="icon i-jardin" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 21v-9m0 5-4-4m4 1 3-3M5 17a4 4 0 0 1-1.4-7.8 6.4 6.4 0 1 1 12.8 0A4 4 0 0 1 15 17M18 7a4 4 0 0 1 2 5 3.2 3.2 0 0 1-2 6m0-2v5"/></svg>Garden</button></div>
 </div>
     <figcaption class="sr" aria-live="polite">Japandi living room, AI example</figcaption>
   </figure>
 </section>
 <section class="wrap library" id="espaces">
-  <div class="library-head"><h2>Explore the styles</h2><div class="tabs on-paper interactive" role="group" aria-label="Space to compare"><button data-space="interieur" aria-pressed="true"><svg class="icon i-interieur" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 11V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4M7 14v-2a2.5 2.5 0 0 0-5 0v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2.5 2.5 0 0 0-5 0v2ZM5 18v2m14-2v2"/></svg>Interior</button><button data-space="facade" aria-pressed="false"><svg class="icon i-facade" aria-hidden="true" viewBox="0 0 24 24"><path d="m2 11 10-9 10 9M4.5 9v12h15V9M10 21v-8h4v8"/></svg>Exterior</button><button data-space="jardin" aria-pressed="false"><svg class="icon i-jardin" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 21v-9m0 5-4-4m4 1 3-3M5 17a4 4 0 0 1-1.4-7.8 6.4 6.4 0 1 1 12.8 0A4 4 0 0 1 15 17M18 7a4 4 0 0 1 2 5 3.2 3.2 0 0 1-2 6m0-2v5"/></svg>Garden</button></div></div>
+  <div class="library-head"><h2>One space, <em>five styles.</em></h2><div class="tabs on-paper interactive" role="group" aria-label="Space to compare"><button data-space="interieur" aria-pressed="true"><svg class="icon i-interieur" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 11V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4M7 14v-2a2.5 2.5 0 0 0-5 0v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2.5 2.5 0 0 0-5 0v2ZM5 18v2m14-2v2"/></svg>Interior</button><button data-space="facade" aria-pressed="false"><svg class="icon i-facade" aria-hidden="true" viewBox="0 0 24 24"><path d="m2 11 10-9 10 9M4.5 9v12h15V9M10 21v-8h4v8"/></svg>Exterior</button><button data-space="jardin" aria-pressed="false"><svg class="icon i-jardin" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 21v-9m0 5-4-4m4 1 3-3M5 17a4 4 0 0 1-1.4-7.8 6.4 6.4 0 1 1 12.8 0A4 4 0 0 1 15 17M18 7a4 4 0 0 1 2 5 3.2 3.2 0 0 1-2 6m0-2v5"/></svg>Garden</button></div></div>
   <div data-group="interieur" data-before="../assets/img/hero/interieur-avant.webp" data-description="Tiled living room with a grey sofa and a round rug." data-name="Interior">
   <h3 class="nojs">Interior</h3>
-  <ul class="photos"><li class="look" data-id="interieur-japandi" data-colours="E8DFCD BEA281 817B64 56392B">
+  <ul class="photos"><li class="look" data-id="interieur-japandi" data-colours="E8DFCD BEA281 817B64 56392B" data-materials="Blond wood, linen and a paper lamp">
     <a href="../assets/img/hero/interieur-apres.webp" class="open-look">
-      <img src="../assets/img/styles/interieur-japandi.webp" srcset="../assets/img/styles/interieur-japandi.webp 480w, ../assets/img/styles/interieur-japandi-720.webp 720w" sizes="(max-width: 740px) 56vw, 20vw" alt="Interior · Blond wood, linen and a paper lamp" loading="lazy" width="720" height="964">
+      <img src="../assets/img/styles/interieur-japandi.webp" srcset="../assets/img/styles/interieur-japandi.webp 480w, ../assets/img/styles/interieur-japandi-720.webp 720w" sizes="(max-width: 800px) min(58vw, 245px), min(17vw, 256px)" alt="Interior · Blond wood, linen and a paper lamp" loading="lazy" width="720" height="964">
       <span>Japandi</span><svg class="icon i-expand" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg><div class="swatches" aria-hidden="true"><i style="background:#E8DFCD"></i><i style="background:#BEA281"></i><i style="background:#817B64"></i><i style="background:#56392B"></i></div>
     </a>
-    <button class="save interactive" aria-label="Favourite · Japandi" aria-pressed="false"><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1A5.5 5.5 0 0 0 3.1 13L12 21l8.9-8a5.7 5.7 0 0 0-.1-8.2Z"/></svg></button>
-  </li><li class="look" data-id="interieur-haussmannien" data-colours="ECE4D8 AE8354 164A42 592536">
+    <button class="save interactive" aria-label="Favourite · Interior · Japandi" aria-pressed="false"><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1A5.5 5.5 0 0 0 3.1 13L12 21l8.9-8a5.7 5.7 0 0 0-.1-8.2Z"/></svg></button>
+  </li><li class="look" data-id="interieur-haussmannien" data-colours="ECE4D8 AE8354 164A42 592536" data-materials="Chevron parquet and a green velvet sofa">
     <a href="../assets/img/styles/interieur-haussmannien-720.webp" class="open-look">
-      <img src="../assets/img/styles/interieur-haussmannien.webp" srcset="../assets/img/styles/interieur-haussmannien.webp 480w, ../assets/img/styles/interieur-haussmannien-720.webp 720w" sizes="(max-width: 740px) 56vw, 20vw" alt="Interior · Chevron parquet and a green velvet sofa" loading="lazy" width="720" height="964">
+      <img src="../assets/img/styles/interieur-haussmannien.webp" srcset="../assets/img/styles/interieur-haussmannien.webp 480w, ../assets/img/styles/interieur-haussmannien-720.webp 720w" sizes="(max-width: 800px) min(58vw, 245px), min(17vw, 256px)" alt="Interior · Chevron parquet and a green velvet sofa" loading="lazy" width="720" height="964">
       <span>Parisian</span><svg class="icon i-expand" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg><div class="swatches" aria-hidden="true"><i style="background:#ECE4D8"></i><i style="background:#AE8354"></i><i style="background:#164A42"></i><i style="background:#592536"></i></div>
     </a>
-    <button class="save interactive" aria-label="Favourite · Parisian" aria-pressed="false"><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1A5.5 5.5 0 0 0 3.1 13L12 21l8.9-8a5.7 5.7 0 0 0-.1-8.2Z"/></svg></button>
-  </li><li class="look" data-id="interieur-chalet" data-colours="EADFC9 BA895B 8B3E2B 473120">
+    <button class="save interactive" aria-label="Favourite · Interior · Parisian" aria-pressed="false"><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1A5.5 5.5 0 0 0 3.1 13L12 21l8.9-8a5.7 5.7 0 0 0-.1-8.2Z"/></svg></button>
+  </li><li class="look" data-id="interieur-chalet" data-colours="EADFC9 BA895B 8B3E2B 473120" data-materials="Oak, wool rug and rust cushions">
     <a href="../assets/img/styles/interieur-chalet-720.webp" class="open-look">
-      <img src="../assets/img/styles/interieur-chalet.webp" srcset="../assets/img/styles/interieur-chalet.webp 480w, ../assets/img/styles/interieur-chalet-720.webp 720w" sizes="(max-width: 740px) 56vw, 20vw" alt="Interior · Oak, wool rug and rust cushions" loading="lazy" width="720" height="964">
+      <img src="../assets/img/styles/interieur-chalet.webp" srcset="../assets/img/styles/interieur-chalet.webp 480w, ../assets/img/styles/interieur-chalet-720.webp 720w" sizes="(max-width: 800px) min(58vw, 245px), min(17vw, 256px)" alt="Interior · Oak, wool rug and rust cushions" loading="lazy" width="720" height="964">
       <span>Modern chalet</span><svg class="icon i-expand" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg><div class="swatches" aria-hidden="true"><i style="background:#EADFC9"></i><i style="background:#BA895B"></i><i style="background:#8B3E2B"></i><i style="background:#473120"></i></div>
     </a>
-    <button class="save interactive" aria-label="Favourite · Modern chalet" aria-pressed="false"><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1A5.5 5.5 0 0 0 3.1 13L12 21l8.9-8a5.7 5.7 0 0 0-.1-8.2Z"/></svg></button>
-  </li><li class="look" data-id="interieur-bauhaus" data-colours="D0CCBF AB392F 3458A4 22282B">
+    <button class="save interactive" aria-label="Favourite · Interior · Modern chalet" aria-pressed="false"><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1A5.5 5.5 0 0 0 3.1 13L12 21l8.9-8a5.7 5.7 0 0 0-.1-8.2Z"/></svg></button>
+  </li><li class="look" data-id="interieur-bauhaus" data-colours="D0CCBF AB392F 3458A4 22282B" data-materials="Polished floor, red chair and tubular steel">
     <a href="../assets/img/styles/interieur-bauhaus-720.webp" class="open-look">
-      <img src="../assets/img/styles/interieur-bauhaus.webp" srcset="../assets/img/styles/interieur-bauhaus.webp 480w, ../assets/img/styles/interieur-bauhaus-720.webp 720w" sizes="(max-width: 740px) 56vw, 20vw" alt="Interior · Polished floor, red chair and tubular steel" loading="lazy" width="720" height="964">
+      <img src="../assets/img/styles/interieur-bauhaus.webp" srcset="../assets/img/styles/interieur-bauhaus.webp 480w, ../assets/img/styles/interieur-bauhaus-720.webp 720w" sizes="(max-width: 800px) min(58vw, 245px), min(17vw, 256px)" alt="Interior · Polished floor, red chair and tubular steel" loading="lazy" width="720" height="964">
       <span>Bauhaus</span><svg class="icon i-expand" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg><div class="swatches" aria-hidden="true"><i style="background:#D0CCBF"></i><i style="background:#AB392F"></i><i style="background:#3458A4"></i><i style="background:#22282B"></i></div>
     </a>
-    <button class="save interactive" aria-label="Favourite · Bauhaus" aria-pressed="false"><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1A5.5 5.5 0 0 0 3.1 13L12 21l8.9-8a5.7 5.7 0 0 0-.1-8.2Z"/></svg></button>
-  </li><li class="look" data-id="interieur-ferme" data-colours="DBD1AE 918964 A86E4A 472E21">
+    <button class="save interactive" aria-label="Favourite · Interior · Bauhaus" aria-pressed="false"><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1A5.5 5.5 0 0 0 3.1 13L12 21l8.9-8a5.7 5.7 0 0 0-.1-8.2Z"/></svg></button>
+  </li><li class="look" data-id="interieur-ferme" data-colours="DBD1AE 918964 A86E4A 472E21" data-materials="Dark beams, terracotta tiles and a rustic table">
     <a href="../assets/img/styles/interieur-ferme-720.webp" class="open-look">
-      <img src="../assets/img/styles/interieur-ferme.webp" srcset="../assets/img/styles/interieur-ferme.webp 480w, ../assets/img/styles/interieur-ferme-720.webp 720w" sizes="(max-width: 740px) 56vw, 20vw" alt="Interior · Dark beams, terracotta tiles and a rustic table" loading="lazy" width="720" height="964">
+      <img src="../assets/img/styles/interieur-ferme.webp" srcset="../assets/img/styles/interieur-ferme.webp 480w, ../assets/img/styles/interieur-ferme-720.webp 720w" sizes="(max-width: 800px) min(58vw, 245px), min(17vw, 256px)" alt="Interior · Dark beams, terracotta tiles and a rustic table" loading="lazy" width="720" height="964">
       <span>Swiss farmhouse</span><svg class="icon i-expand" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg><div class="swatches" aria-hidden="true"><i style="background:#DBD1AE"></i><i style="background:#918964"></i><i style="background:#A86E4A"></i><i style="background:#472E21"></i></div>
     </a>
-    <button class="save interactive" aria-label="Favourite · Swiss farmhouse" aria-pressed="false"><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1A5.5 5.5 0 0 0 3.1 13L12 21l8.9-8a5.7 5.7 0 0 0-.1-8.2Z"/></svg></button>
+    <button class="save interactive" aria-label="Favourite · Interior · Swiss farmhouse" aria-pressed="false"><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1A5.5 5.5 0 0 0 3.1 13L12 21l8.9-8a5.7 5.7 0 0 0-.1-8.2Z"/></svg></button>
   </li></ul>
 </div><div data-group="facade" data-before="../assets/img/hero/facade-avant.webp" data-description="Two-storey house with grey render and a gravel path." data-name="Exterior">
   <h3 class="nojs">Exterior</h3>
-  <ul class="photos"><li class="look" data-id="facade-chalet" data-colours="EDE9E0 A26E43 7D322D 493328">
+  <ul class="photos"><li class="look" data-id="facade-chalet" data-colours="EDE9E0 A26E43 7D322D 493328" data-materials="Timber upper floor and red window boxes">
     <a href="../assets/img/hero/facade-apres.webp" class="open-look">
-      <img src="../assets/img/styles/facade-chalet.webp" srcset="../assets/img/styles/facade-chalet.webp 480w, ../assets/img/styles/facade-chalet-720.webp 720w" sizes="(max-width: 740px) 56vw, 20vw" alt="Exterior · Timber upper floor and red window boxes" loading="lazy" width="720" height="964">
+      <img src="../assets/img/styles/facade-chalet.webp" srcset="../assets/img/styles/facade-chalet.webp 480w, ../assets/img/styles/facade-chalet-720.webp 720w" sizes="(max-width: 800px) min(58vw, 245px), min(17vw, 256px)" alt="Exterior · Timber upper floor and red window boxes" loading="lazy" width="720" height="964">
       <span>Alpine chalet</span><svg class="icon i-expand" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg><div class="swatches" aria-hidden="true"><i style="background:#EDE9E0"></i><i style="background:#A26E43"></i><i style="background:#7D322D"></i><i style="background:#493328"></i></div>
     </a>
-    <button class="save interactive" aria-label="Favourite · Alpine chalet" aria-pressed="false"><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1A5.5 5.5 0 0 0 3.1 13L12 21l8.9-8a5.7 5.7 0 0 0-.1-8.2Z"/></svg></button>
-  </li><li class="look" data-id="facade-contemporain" data-colours="EEEAE2 BD9169 69804B 353739">
+    <button class="save interactive" aria-label="Favourite · Exterior · Alpine chalet" aria-pressed="false"><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1A5.5 5.5 0 0 0 3.1 13L12 21l8.9-8a5.7 5.7 0 0 0-.1-8.2Z"/></svg></button>
+  </li><li class="look" data-id="facade-contemporain" data-colours="EEEAE2 BD9169 69804B 353739" data-materials="White render, pale timber and charcoal frames">
     <a href="../assets/img/styles/facade-contemporain-720.webp" class="open-look">
-      <img src="../assets/img/styles/facade-contemporain.webp" srcset="../assets/img/styles/facade-contemporain.webp 480w, ../assets/img/styles/facade-contemporain-720.webp 720w" sizes="(max-width: 740px) 56vw, 20vw" alt="Exterior · White render, pale timber and charcoal frames" loading="lazy" width="720" height="964">
+      <img src="../assets/img/styles/facade-contemporain.webp" srcset="../assets/img/styles/facade-contemporain.webp 480w, ../assets/img/styles/facade-contemporain-720.webp 720w" sizes="(max-width: 800px) min(58vw, 245px), min(17vw, 256px)" alt="Exterior · White render, pale timber and charcoal frames" loading="lazy" width="720" height="964">
       <span>Contemporary</span><svg class="icon i-expand" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg><div class="swatches" aria-hidden="true"><i style="background:#EEEAE2"></i><i style="background:#BD9169"></i><i style="background:#69804B"></i><i style="background:#353739"></i></div>
     </a>
-    <button class="save interactive" aria-label="Favourite · Contemporary" aria-pressed="false"><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1A5.5 5.5 0 0 0 3.1 13L12 21l8.9-8a5.7 5.7 0 0 0-.1-8.2Z"/></svg></button>
-  </li><li class="look" data-id="facade-mediterraneen" data-colours="D8B88F 74764B AF5A3F 60402D">
+    <button class="save interactive" aria-label="Favourite · Exterior · Contemporary" aria-pressed="false"><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1A5.5 5.5 0 0 0 3.1 13L12 21l8.9-8a5.7 5.7 0 0 0-.1-8.2Z"/></svg></button>
+  </li><li class="look" data-id="facade-mediterraneen" data-colours="D8B88F 74764B AF5A3F 60402D" data-materials="Sand-coloured render and olive shutters">
     <a href="../assets/img/styles/facade-mediterraneen-720.webp" class="open-look">
-      <img src="../assets/img/styles/facade-mediterraneen.webp" srcset="../assets/img/styles/facade-mediterraneen.webp 480w, ../assets/img/styles/facade-mediterraneen-720.webp 720w" sizes="(max-width: 740px) 56vw, 20vw" alt="Exterior · Sand-coloured render and olive shutters" loading="lazy" width="720" height="964">
+      <img src="../assets/img/styles/facade-mediterraneen.webp" srcset="../assets/img/styles/facade-mediterraneen.webp 480w, ../assets/img/styles/facade-mediterraneen-720.webp 720w" sizes="(max-width: 800px) min(58vw, 245px), min(17vw, 256px)" alt="Exterior · Sand-coloured render and olive shutters" loading="lazy" width="720" height="964">
       <span>Mediterranean</span><svg class="icon i-expand" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg><div class="swatches" aria-hidden="true"><i style="background:#D8B88F"></i><i style="background:#74764B"></i><i style="background:#AF5A3F"></i><i style="background:#60402D"></i></div>
     </a>
-    <button class="save interactive" aria-label="Favourite · Mediterranean" aria-pressed="false"><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1A5.5 5.5 0 0 0 3.1 13L12 21l8.9-8a5.7 5.7 0 0 0-.1-8.2Z"/></svg></button>
-  </li><li class="look" data-id="facade-scandinave" data-colours="F1EDE1 C7A776 898254 2F2F30">
+    <button class="save interactive" aria-label="Favourite · Exterior · Mediterranean" aria-pressed="false"><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1A5.5 5.5 0 0 0 3.1 13L12 21l8.9-8a5.7 5.7 0 0 0-.1-8.2Z"/></svg></button>
+  </li><li class="look" data-id="facade-scandinave" data-colours="F1EDE1 C7A776 898254 2F2F30" data-materials="Black cladding, white windows and grasses">
     <a href="../assets/img/styles/facade-scandinave-720.webp" class="open-look">
-      <img src="../assets/img/styles/facade-scandinave.webp" srcset="../assets/img/styles/facade-scandinave.webp 480w, ../assets/img/styles/facade-scandinave-720.webp 720w" sizes="(max-width: 740px) 56vw, 20vw" alt="Exterior · Black cladding, white windows and grasses" loading="lazy" width="720" height="964">
+      <img src="../assets/img/styles/facade-scandinave.webp" srcset="../assets/img/styles/facade-scandinave.webp 480w, ../assets/img/styles/facade-scandinave-720.webp 720w" sizes="(max-width: 800px) min(58vw, 245px), min(17vw, 256px)" alt="Exterior · Black cladding, white windows and grasses" loading="lazy" width="720" height="964">
       <span>Scandinavian</span><svg class="icon i-expand" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg><div class="swatches" aria-hidden="true"><i style="background:#F1EDE1"></i><i style="background:#C7A776"></i><i style="background:#898254"></i><i style="background:#2F2F30"></i></div>
     </a>
-    <button class="save interactive" aria-label="Favourite · Scandinavian" aria-pressed="false"><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1A5.5 5.5 0 0 0 3.1 13L12 21l8.9-8a5.7 5.7 0 0 0-.1-8.2Z"/></svg></button>
-  </li><li class="look" data-id="facade-pierre" data-colours="DDD6C4 92887A 815133 454643">
+    <button class="save interactive" aria-label="Favourite · Exterior · Scandinavian" aria-pressed="false"><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1A5.5 5.5 0 0 0 3.1 13L12 21l8.9-8a5.7 5.7 0 0 0-.1-8.2Z"/></svg></button>
+  </li><li class="look" data-id="facade-pierre" data-colours="DDD6C4 92887A 815133 454643" data-materials="Stone facing on the ground floor and a wooden door">
     <a href="../assets/img/styles/facade-pierre-720.webp" class="open-look">
-      <img src="../assets/img/styles/facade-pierre.webp" srcset="../assets/img/styles/facade-pierre.webp 480w, ../assets/img/styles/facade-pierre-720.webp 720w" sizes="(max-width: 740px) 56vw, 20vw" alt="Exterior · Stone facing on the ground floor and a wooden door" loading="lazy" width="720" height="964">
+      <img src="../assets/img/styles/facade-pierre.webp" srcset="../assets/img/styles/facade-pierre.webp 480w, ../assets/img/styles/facade-pierre-720.webp 720w" sizes="(max-width: 800px) min(58vw, 245px), min(17vw, 256px)" alt="Exterior · Stone facing on the ground floor and a wooden door" loading="lazy" width="720" height="964">
       <span>Stone and oak</span><svg class="icon i-expand" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg><div class="swatches" aria-hidden="true"><i style="background:#DDD6C4"></i><i style="background:#92887A"></i><i style="background:#815133"></i><i style="background:#454643"></i></div>
     </a>
-    <button class="save interactive" aria-label="Favourite · Stone and oak" aria-pressed="false"><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1A5.5 5.5 0 0 0 3.1 13L12 21l8.9-8a5.7 5.7 0 0 0-.1-8.2Z"/></svg></button>
+    <button class="save interactive" aria-label="Favourite · Exterior · Stone and oak" aria-pressed="false"><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1A5.5 5.5 0 0 0 3.1 13L12 21l8.9-8a5.7 5.7 0 0 0-.1-8.2Z"/></svg></button>
   </li></ul>
 </div><div data-group="jardin" data-before="../assets/img/hero/jardin-avant.webp" data-description="A paved patio, lawn and shed at the back of the garden." data-name="Garden">
   <h3 class="nojs">Garden</h3>
-  <ul class="photos"><li class="look" data-id="jardin-mediterraneen" data-colours="E5C599 B16642 8E885B 48552C">
+  <ul class="photos"><li class="look" data-id="jardin-mediterraneen" data-colours="E5C599 B16642 8E885B 48552C" data-materials="Pergola, lavender and terracotta pots">
     <a href="../assets/img/hero/jardin-apres.webp" class="open-look">
-      <img src="../assets/img/styles/jardin-mediterraneen.webp" srcset="../assets/img/styles/jardin-mediterraneen.webp 480w, ../assets/img/styles/jardin-mediterraneen-720.webp 720w" sizes="(max-width: 740px) 56vw, 20vw" alt="Garden · Pergola, lavender and terracotta pots" loading="lazy" width="720" height="964">
+      <img src="../assets/img/styles/jardin-mediterraneen.webp" srcset="../assets/img/styles/jardin-mediterraneen.webp 480w, ../assets/img/styles/jardin-mediterraneen-720.webp 720w" sizes="(max-width: 800px) min(58vw, 245px), min(17vw, 256px)" alt="Garden · Pergola, lavender and terracotta pots" loading="lazy" width="720" height="964">
       <span>Mediterranean</span><svg class="icon i-expand" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg><div class="swatches" aria-hidden="true"><i style="background:#E5C599"></i><i style="background:#B16642"></i><i style="background:#8E885B"></i><i style="background:#48552C"></i></div>
     </a>
-    <button class="save interactive" aria-label="Favourite · Mediterranean" aria-pressed="false"><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1A5.5 5.5 0 0 0 3.1 13L12 21l8.9-8a5.7 5.7 0 0 0-.1-8.2Z"/></svg></button>
-  </li><li class="look" data-id="jardin-japonais" data-colours="D9CEB7 989479 657E36 94382D">
+    <button class="save interactive" aria-label="Favourite · Garden · Mediterranean" aria-pressed="false"><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1A5.5 5.5 0 0 0 3.1 13L12 21l8.9-8a5.7 5.7 0 0 0-.1-8.2Z"/></svg></button>
+  </li><li class="look" data-id="jardin-japonais" data-colours="D9CEB7 989479 657E36 94382D" data-materials="Stepping stones on gravel, red maple and lantern">
     <a href="../assets/img/styles/jardin-japonais-720.webp" class="open-look">
-      <img src="../assets/img/styles/jardin-japonais.webp" srcset="../assets/img/styles/jardin-japonais.webp 480w, ../assets/img/styles/jardin-japonais-720.webp 720w" sizes="(max-width: 740px) 56vw, 20vw" alt="Garden · Stepping stones on gravel, red maple and lantern" loading="lazy" width="720" height="964">
+      <img src="../assets/img/styles/jardin-japonais.webp" srcset="../assets/img/styles/jardin-japonais.webp 480w, ../assets/img/styles/jardin-japonais-720.webp 720w" sizes="(max-width: 800px) min(58vw, 245px), min(17vw, 256px)" alt="Garden · Stepping stones on gravel, red maple and lantern" loading="lazy" width="720" height="964">
       <span>Japanese</span><svg class="icon i-expand" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg><div class="swatches" aria-hidden="true"><i style="background:#D9CEB7"></i><i style="background:#989479"></i><i style="background:#657E36"></i><i style="background:#94382D"></i></div>
     </a>
-    <button class="save interactive" aria-label="Favourite · Japanese" aria-pressed="false"><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1A5.5 5.5 0 0 0 3.1 13L12 21l8.9-8a5.7 5.7 0 0 0-.1-8.2Z"/></svg></button>
-  </li><li class="look" data-id="jardin-cottage" data-colours="E3D6C8 96769F 899D45 405728">
+    <button class="save interactive" aria-label="Favourite · Garden · Japanese" aria-pressed="false"><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1A5.5 5.5 0 0 0 3.1 13L12 21l8.9-8a5.7 5.7 0 0 0-.1-8.2Z"/></svg></button>
+  </li><li class="look" data-id="jardin-cottage" data-colours="E3D6C8 96769F 899D45 405728" data-materials="Curved lawn framed by flowering borders">
     <a href="../assets/img/styles/jardin-cottage-720.webp" class="open-look">
-      <img src="../assets/img/styles/jardin-cottage.webp" srcset="../assets/img/styles/jardin-cottage.webp 480w, ../assets/img/styles/jardin-cottage-720.webp 720w" sizes="(max-width: 740px) 56vw, 20vw" alt="Garden · Curved lawn framed by flowering borders" loading="lazy" width="720" height="964">
+      <img src="../assets/img/styles/jardin-cottage.webp" srcset="../assets/img/styles/jardin-cottage.webp 480w, ../assets/img/styles/jardin-cottage-720.webp 720w" sizes="(max-width: 800px) min(58vw, 245px), min(17vw, 256px)" alt="Garden · Curved lawn framed by flowering borders" loading="lazy" width="720" height="964">
       <span>English cottage</span><svg class="icon i-expand" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg><div class="swatches" aria-hidden="true"><i style="background:#E3D6C8"></i><i style="background:#96769F"></i><i style="background:#899D45"></i><i style="background:#405728"></i></div>
     </a>
-    <button class="save interactive" aria-label="Favourite · English cottage" aria-pressed="false"><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1A5.5 5.5 0 0 0 3.1 13L12 21l8.9-8a5.7 5.7 0 0 0-.1-8.2Z"/></svg></button>
-  </li><li class="look" data-id="jardin-contemporain" data-colours="E1D9CC AD865C 587137 3C4648">
+    <button class="save interactive" aria-label="Favourite · Garden · English cottage" aria-pressed="false"><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1A5.5 5.5 0 0 0 3.1 13L12 21l8.9-8a5.7 5.7 0 0 0-.1-8.2Z"/></svg></button>
+  </li><li class="look" data-id="jardin-contemporain" data-colours="E1D9CC AD865C 587137 3C4648" data-materials="Pale paving, outdoor seating and timber decking">
     <a href="../assets/img/styles/jardin-contemporain-720.webp" class="open-look">
-      <img src="../assets/img/styles/jardin-contemporain.webp" srcset="../assets/img/styles/jardin-contemporain.webp 480w, ../assets/img/styles/jardin-contemporain-720.webp 720w" sizes="(max-width: 740px) 56vw, 20vw" alt="Garden · Pale paving, outdoor seating and timber decking" loading="lazy" width="720" height="964">
+      <img src="../assets/img/styles/jardin-contemporain.webp" srcset="../assets/img/styles/jardin-contemporain.webp 480w, ../assets/img/styles/jardin-contemporain-720.webp 720w" sizes="(max-width: 800px) min(58vw, 245px), min(17vw, 256px)" alt="Garden · Pale paving, outdoor seating and timber decking" loading="lazy" width="720" height="964">
       <span>Contemporary</span><svg class="icon i-expand" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg><div class="swatches" aria-hidden="true"><i style="background:#E1D9CC"></i><i style="background:#AD865C"></i><i style="background:#587137"></i><i style="background:#3C4648"></i></div>
     </a>
-    <button class="save interactive" aria-label="Favourite · Contemporary" aria-pressed="false"><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1A5.5 5.5 0 0 0 3.1 13L12 21l8.9-8a5.7 5.7 0 0 0-.1-8.2Z"/></svg></button>
-  </li><li class="look" data-id="jardin-potager" data-colours="DDD5AD 77934C 94694A 4F663A">
+    <button class="save interactive" aria-label="Favourite · Garden · Contemporary" aria-pressed="false"><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1A5.5 5.5 0 0 0 3.1 13L12 21l8.9-8a5.7 5.7 0 0 0-.1-8.2Z"/></svg></button>
+  </li><li class="look" data-id="jardin-potager" data-colours="DDD5AD 77934C 94694A 4F663A" data-materials="Raised beds and a wildflower meadow">
     <a href="../assets/img/styles/jardin-potager-720.webp" class="open-look">
-      <img src="../assets/img/styles/jardin-potager.webp" srcset="../assets/img/styles/jardin-potager.webp 480w, ../assets/img/styles/jardin-potager-720.webp 720w" sizes="(max-width: 740px) 56vw, 20vw" alt="Garden · Raised beds and a wildflower meadow" loading="lazy" width="720" height="964">
+      <img src="../assets/img/styles/jardin-potager.webp" srcset="../assets/img/styles/jardin-potager.webp 480w, ../assets/img/styles/jardin-potager-720.webp 720w" sizes="(max-width: 800px) min(58vw, 245px), min(17vw, 256px)" alt="Garden · Raised beds and a wildflower meadow" loading="lazy" width="720" height="964">
       <span>Kitchen garden</span><svg class="icon i-expand" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg><div class="swatches" aria-hidden="true"><i style="background:#DDD5AD"></i><i style="background:#77934C"></i><i style="background:#94694A"></i><i style="background:#4F663A"></i></div>
     </a>
-    <button class="save interactive" aria-label="Favourite · Kitchen garden" aria-pressed="false"><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1A5.5 5.5 0 0 0 3.1 13L12 21l8.9-8a5.7 5.7 0 0 0-.1-8.2Z"/></svg></button>
+    <button class="save interactive" aria-label="Favourite · Garden · Kitchen garden" aria-pressed="false"><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1A5.5 5.5 0 0 0 3.1 13L12 21l8.9-8a5.7 5.7 0 0 0-.1-8.2Z"/></svg></button>
   </li></ul>
 </div>
-  <p class="credits">One photo, five AI renders. Open a style to compare it with the original.</p>
+  <p class="credits"><svg class="icon i-compare" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M8 5H5Q3 5 3 7v10q0 2 2 2h3M16 5h3q2 0 2 2v10q0 2-2 2h-3"/></svg>Open a style and drag the slider to compare the AI design with the original photo.</p>
 </section>
 <dialog class="viewer" aria-labelledby="viewer-title">
-  <div class="bar"><h2 id="viewer-title"></h2>
-    <button class="close" aria-label="Close" autofocus><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
-  <div class="comparison">
+  <button class="close" aria-label="Close" autofocus><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  <div class="viewer-heading" aria-live="polite" aria-atomic="true">
+    <p class="space-name"></p>
+    <h2 id="viewer-title"></h2>
+    <p class="materials"></p>
+  </div>
+  <div class="viewer-photo">
+    <div class="comparison">
   <img data-avant src="../assets/img/hero/interieur-avant.webp" loading="lazy" width="896" height="1200" alt="Tiled living room with a grey sofa and a round rug." draggable="false">
   <img data-apres src="../assets/img/hero/interieur-apres.webp" loading="lazy" width="896" height="1200" alt="Blond wood, linen and a paper lamp" draggable="false">
   <span class="label before">Before</span>
   <span class="label after">After</span>
   <input type="range" min="0" max="100" value="44" aria-label="Slide to compare before and after">
   <span class="divider"><svg class="icon i-slide" aria-hidden="true" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></svg></span>
+  <div class="image-state">
+    <span role="status"></span>
+    <button class="retry" hidden>Retry</button>
+  </div>
 
 </div>
-  <div class="palette"><span>Suggested palette</span><div></div></div>
+    <p class="feedback" role="status"></p>
+  </div>
+  <div class="palette">
+    <span>Suggested palette<small>Tap a colour to copy its code.</small></span>
+    <div></div>
+  </div>
   <div class="bar controls">
-    <button class="previous" aria-label="Previous style"><svg class="icon i-prev" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
-    <span class="page-counter" aria-live="polite"></span>
-    <button class="next" aria-label="Next style"><svg class="icon i-next" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
-    <button class="save" aria-label="Favourite" aria-pressed="false"><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1A5.5 5.5 0 0 0 3.1 13L12 21l8.9-8a5.7 5.7 0 0 0-.1-8.2Z"/></svg></button>
+    <div class="steps">
+      <button class="previous" aria-label="Previous style"><svg class="icon i-prev" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <span class="page-counter" aria-live="polite"></span>
+      <button class="next" aria-label="Next style"><svg class="icon i-next" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+    <button class="save" aria-label="Favourite" aria-pressed="false"><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1A5.5 5.5 0 0 0 3.1 13L12 21l8.9-8a5.7 5.7 0 0 0-.1-8.2Z"/></svg><span>Favourite</span></button>
     <button class="share"><svg class="icon i-share" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10H3v11h18V10h-2M12 15V2m-5 5 5-5 5 5"/></svg>Share</button>
   </div>
-  <p class="feedback" role="status"></p>
 </dialog>
 <dialog class="collection" aria-labelledby="collection-title">
   <div class="bar"><h2 id="collection-title">My favourites</h2>
@@ -210,8 +229,8 @@
 <p class="status" role="status"></p>
 <section id="geste" class="section">
   <div class="wrap gesture" data-demo data-redo="sofa floor" data-keep="table">
-    <div class="gesture-copy"><h2>You decide <em>what changes.</em></h2>
-      <p class="lead">Try it on this room. Tap an object to replace it, or press and hold to keep it. Watch your design brief take shape.</p>
+    <div class="gesture-copy"><h2>What would you <em>keep?</em></h2>
+      <p class="lead">Tap an object to replace it. Press and hold to keep it.</p>
     </div>
     <div class="gesture__photo">
         <div class="zonephoto" data-zonephoto>
@@ -244,27 +263,22 @@
       </div>
 
       <div class="sheet">
-        <p class="sentence" data-sentence aria-live="polite">Redo <b class="w-redo">the sofa</b> and <b class="w-redo">the floor</b>, in <b class="w-style">Japandi</b> style. Keep <b class="w-keep">the table</b>.</p>
+        <p class="sentence" data-sentence aria-live="polite">Redo <b class="w-redo">the sofa</b> and <b class="w-redo">the floor</b> in <b class="w-style">Japandi</b> style. Keep <b class="w-keep">the table</b>.</p>
         <fieldset class="pills">
-          <legend>Then a style</legend>
+          <legend>Choose a style</legend>
           <input type="radio" name="style" id="style-japandi" value="Japandi" checked><label for="style-japandi">Japandi</label>
-          <input type="radio" name="style" id="style-haussmannien" value="Haussmann"><label for="style-haussmannien">Haussmann</label>
-          <input type="radio" name="style" id="style-chalet" value="contemporary chalet"><label for="style-chalet">Contemporary chalet</label>
+          <input type="radio" name="style" id="style-haussmannien" value="Parisian"><label for="style-haussmannien">Parisian</label>
+          <input type="radio" name="style" id="style-chalet" value="modern chalet"><label for="style-chalet">Modern chalet</label>
           <input type="radio" name="style" id="style-bauhaus" value="Bauhaus"><label for="style-bauhaus">Bauhaus</label>
-          <input type="radio" name="style" id="style-ferme" value="Vaud farmhouse"><label for="style-ferme">Vaud farmhouse</label>
+          <input type="radio" name="style" id="style-ferme" value="Swiss farmhouse"><label for="style-ferme">Swiss farmhouse</label>
         </fieldset>
       </div>
 
       <div class="gesture__guide">
-        <ul class="legend">
-          <li>Tap: redo it.</li>
-          <li>Hold: keep it.</li>
-          <li>Windows and doors are locked.</li>
-        </ul>
         <p class="sr" id="geste-clavier">With the keyboard, Enter or Space moves an element from “to redo” to “kept”, then clears it.</p>
         <button type="button" class="try-style interactive" data-label="View example">View example</button>
-        <button type="button" class="reset" data-reset>Reset</button>
-        <p class="foot muted gesture__note">This demo builds a brief. Only the app generates a custom image.</p>
+        <button type="button" class="reset" data-reset>Reset all</button>
+        <p class="foot muted gesture__note">The demo shows a sample of your chosen style. The app uses your brief to create a custom design.</p>
       </div>
   </div>
 </section>

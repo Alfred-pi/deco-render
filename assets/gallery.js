@@ -20,16 +20,15 @@
   const viewerSave = one(".save", viewer);
   const slider = one(".comparison", viewer);
   const heroSlider = one(".comparison", hero);
+  const loads = new WeakMap();
   let current, sequence, notificationTimer, revealTimer;
 
-  function notify(message) {
-    if (viewer.open) {
-      feedback.textContent = message;
-      return;
-    }
-    status.textContent = message;
+  function notify(message, manual = false) {
+    const output = viewer.open ? feedback : status;
     clearTimeout(notificationTimer);
-    notificationTimer = setTimeout(() => { status.textContent = ""; }, 2600);
+    output.classList.toggle("manual", manual);
+    output.textContent = message;
+    if (!manual) notificationTimer = setTimeout(() => { output.textContent = ""; }, 2400);
   }
 
   function updateSplit(stage, value) {
@@ -37,8 +36,9 @@
     input.value = value;
     const before = input.valueAsNumber;
     stage.style.setProperty("--split", before + "%");
-    one(".before",stage).hidden = before < 22;
-    one(".after",stage).hidden = before > 78;
+    one(".before",stage).hidden = before < 30;
+    one(".after",stage).hidden = before > 70;
+    stage.classList.toggle("compact-label", before > 48);
     input.setAttribute("aria-valuetext", t(
       before + " % avant, " + (100 - before) + " % après",
       before + "% before, " + (100 - before) + "% after"
@@ -64,15 +64,30 @@
     return one(".open-look span", card).textContent;
   }
 
+  function imageState(stage, state) {
+    const loading = state === "loading";
+    const failed = state === "failed";
+    const retry = one(".retry", stage);
+    const input = one("input", stage);
+    stage.classList.toggle("unavailable", failed);
+    if (loading) stage.setAttribute("aria-busy", "true");
+    else stage.removeAttribute("aria-busy");
+    input.disabled = loading || failed;
+    retry.hidden = !failed;
+    one(".image-state span", stage).textContent = failed
+      ? t("La photo n’a pas pu être chargée.", "This photo couldn’t load.")
+      : loading ? t("Chargement…", "Loading…") : "";
+  }
+
   // Decode both sides before swapping, including when the visitor switches very quickly.
   async function display(stage, card) {
     const group = card.closest("[data-group]").dataset;
-    const requested = card.dataset.id;
-    stage.dataset.request = requested;
+    const request = { card };
+    loads.set(stage, request);
     const before = one("[data-avant]",stage);
     const after = one("[data-apres]",stage);
     const pair = [group.before, one(".open-look", card).href];
-    stage.setAttribute("aria-busy", "true");
+    imageState(stage, "loading");
     try {
       await Promise.all(pair.map(src => {
         const photo = new Image();
@@ -80,20 +95,17 @@
         return photo.decode();
       }));
     } catch {
-      if (stage.dataset.request !== requested) return;
-      stage.removeAttribute("aria-busy");
-      stage.classList.add("unavailable");
-      notify(t("Image indisponible. Réessayez ou choisissez un autre style.", "Image unavailable. Retry or choose a different style."));
+      if (loads.get(stage) === request) imageState(stage, "failed");
       return;
     }
-    if (stage.dataset.request !== requested) return;
-    stage.classList.remove("unavailable", "glide");
+    if (loads.get(stage) !== request) return;
+    stage.classList.remove("glide");
     before.src = pair[0];
     before.alt = group.description;
     after.src = pair[1];
     after.alt = one("img",card).alt;
     updateSplit(stage, stage === slider ? 34 : 44);
-    stage.removeAttribute("aria-busy");
+    imageState(stage, "ready");
     if (!reduced.matches) {
       for (const image of [before,after]) {
         image.animate([{opacity:.5}, {opacity:1}], {duration:260, easing:"ease-out"});
@@ -101,20 +113,38 @@
     }
   }
 
+  for (const stage of [heroSlider, slider]) {
+    one(".retry",stage).addEventListener("click", async () => {
+      const card = loads.get(stage)?.card || cards.get("interieur-japandi");
+      await display(stage, card);
+      if (stage.closest("dialog:not([open])") || loads.get(stage)?.card !== card) return;
+      one(stage.classList.contains("unavailable") ? ".retry" : "input",stage).focus({preventScroll:true});
+    });
+  }
+
   function selectSpace(key, swap = true) {
     const group = groups.find(node => node.dataset.group === key);
     if (!group) return;
     clearTimeout(revealTimer);
+    const changed = group.hidden;
     groups.forEach(node => { node.hidden = node !== group; });
     all("[data-space]").forEach(tab => tab.setAttribute("aria-pressed", String(tab.dataset.space === key)));
     const first = one(".look",group);
     one("figcaption",hero).textContent = group.dataset.name + " · " + label(first);
-    if (swap) display(heroSlider, first);
+    one(".scene-style",hero).textContent = " · " + label(first);
+    if (swap && (changed || heroSlider.classList.contains("unavailable"))) display(heroSlider, first);
   }
   for (const tab of all("[data-space]")) {
     tab.addEventListener("click", () => selectSpace(tab.dataset.space));
   }
   selectSpace("interieur", false);
+  for (const image of all("img",heroSlider)) {
+    const checkInitial = () => {
+      if (!loads.has(heroSlider) && image.naturalWidth === 0) imageState(heroSlider,"failed");
+    };
+    if (image.complete) checkInitial();
+    else image.addEventListener("error", checkInitial, {once:true});
+  }
   if (!reduced.matches && !location.hash) {
     updateSplit(heroSlider, 66);
     revealTimer = setTimeout(() => {
@@ -138,7 +168,7 @@
   function reflectSaved() {
     const count = one(".saved-link b");
     count.hidden = !saved.size;
-    count.textContent = saved.size;
+    count.textContent = saved.size || "";
     for (const [id,card] of cards) {
       one(".save",card).setAttribute("aria-pressed",String(saved.has(id)));
     }
@@ -160,7 +190,7 @@
     }
     reflectSaved();
     if (!persistent) notify(t("Stockage bloqué. Favoris temporaires.", "Storage unavailable. Favourites are temporary."));
-    else if (!collection.open) notify(label(card) + t(add ? " ajouté aux favoris" : " retiré des favoris", add ? " saved" : " removed"));
+    else if (!collection.open || viewer.open) notify(t(add ? "Ajouté aux favoris" : "Retiré des favoris", add ? "Saved to favourites" : "Removed from favourites"));
   }
 
   function fillCollection() {
@@ -169,15 +199,27 @@
       : persistent ? t("Conservés dans ce navigateur.", "Saved in this browser.")
                    : t("Favoris temporaires. Stockage local bloqué.", "Favourites are temporary. Local storage is blocked.");
     const list = one(".chosen");
-    const focusIndex = all(".save",list).indexOf(document.activeElement);
-    list.replaceChildren(...[...saved].map(id => cards.get(id).cloneNode(true)));
-    if (focusIndex !== -1) {
-      const buttons = all(".save",list);
-      (buttons[focusIndex] || buttons.at(-1) || one(".cta",collection)).focus();
+    const focused = document.activeElement?.closest(".chosen .look");
+    const index = [...list.children].indexOf(focused);
+    const existing = new Map([...list.children].map(item => [item.dataset.id, item]));
+    for (const [id, item] of existing) if (!saved.has(id)) item.remove();
+    for (const id of saved) {
+      if (existing.has(id)) continue;
+      const card = cards.get(id);
+      const copy = card.cloneNode(true);
+      const space = document.createElement("small");
+      space.textContent = card.closest("[data-group]").dataset.name;
+      one(".open-look",copy).append(space);
+      list.append(copy);
+    }
+    if (focused && !focused.isConnected) {
+      const next = list.children[index] || list.lastElementChild;
+      (next ? one(".save",next) : one(".cta",collection)).focus();
     }
   }
 
   function openCollection() {
+    status.textContent = "";
     fillCollection();
     collection.showModal();
   }
@@ -190,13 +232,15 @@
       button.setAttribute("aria-label", button.title);
       const sample = document.createElement("i");
       sample.style.backgroundColor = hex;
-      button.append(sample);
+      const codeLabel = document.createElement("span");
+      codeLabel.textContent = hex;
+      button.append(sample, codeLabel);
       button.addEventListener("click", async () => {
         try {
           await navigator.clipboard.writeText(hex);
-          notify(hex + t(" copié.", " copied."));
+          if (current === card && viewer.open) notify(hex + t(" copié", " copied"));
         } catch {
-          notify(hex);
+          if (current === card && viewer.open) notify(hex, true);
         }
       });
       return button;
@@ -206,7 +250,10 @@
   function show(card) {
     current = card;
     palette(card);
-    feedback.textContent = "";
+    status.textContent = feedback.textContent = "";
+    const space = card.closest("[data-group]").dataset.name;
+    one(".space-name",viewer).textContent = space;
+    one(".materials",viewer).textContent = card.dataset.materials;
     one("#viewer-title").textContent = label(card);
     viewerSave.setAttribute("aria-pressed", String(saved.has(card.dataset.id)));
     one(".page-counter").textContent = (sequence.indexOf(card)+1) + " / " + sequence.length;
@@ -225,7 +272,7 @@
   function syncDemo() {
     const slug = one(".pills input:checked").id.slice(6);
     const card = cards.get("interieur-" + slug);
-    demo.textContent = demo.dataset.label + " · " + label(card);
+    demo.setAttribute("aria-label", demo.dataset.label + " · " + label(card));
     demo.onclick = () => openCard(card);
   }
   one(".pills").addEventListener("change", syncDemo);
@@ -252,7 +299,7 @@
   one(".previous",viewer).addEventListener("click", () => step(-1));
   one(".next",viewer).addEventListener("click", () => step(1));
   viewer.addEventListener("keydown", event => {
-    if (event.target.matches("input")) return; // Arrows move the comparison handle.
+    if (event.target.matches("input") || sequence.length < 2 || event.altKey || event.metaKey || event.ctrlKey) return; // Arrows move the comparison handle.
     if (event.key === "ArrowLeft") step(-1);
     if (event.key === "ArrowRight") step(1);
   });
@@ -273,6 +320,7 @@
   }
 
   one(".share",viewer).addEventListener("click", async () => {
+    const card = current;
     const link = new URL(location.href);
     link.search = "";
     link.hash = "style-" + current.dataset.id;
@@ -287,9 +335,9 @@
     }
     try {
       await navigator.clipboard.writeText(url);
-      feedback.textContent = t("Lien copié.", "Link copied.");
+      if (current === card && viewer.open) notify(t("Lien copié", "Link copied"));
     } catch {
-      feedback.textContent = url;
+      if (current === card && viewer.open) notify(url,true);
     }
   });
 
