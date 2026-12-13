@@ -3,6 +3,9 @@
   <url>
     <loc>https://alfred-pi.github.io/deco-render/</loc>
     <image:image>
+      <image:loc>https://alfred-pi.github.io/deco-render/assets/img/maquette.webp</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://alfred-pi.github.io/deco-render/assets/img/hero/interieur-avant.webp</image:loc>
     </image:image>
     <image:image>
@@ -113,6 +116,9 @@
   </url>
   <url>
     <loc>https://alfred-pi.github.io/deco-render/en/</loc>
+    <image:image>
+      <image:loc>https://alfred-pi.github.io/deco-render/assets/img/maquette.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://alfred-pi.github.io/deco-render/assets/img/hero/interieur-avant.webp</image:loc>
     </image:image>
